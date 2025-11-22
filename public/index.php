@@ -1,21 +1,20 @@
 <?php
-// Suoritetaan projektin alustusskripti.
+
 require_once '../src/init.php';
 
-// Siistitään polku urlin alusta ja poistetaan query-string.
 $request = str_replace($config['urls']['baseUrl'], '', $_SERVER['REQUEST_URI']);
 $request = strtok($request, '?');
 
-  // Luodaan uusi Plates-olio ja kytketään se sovelluksen sivupohjiin.
-  $templates = new League\Plates\Engine(TEMPLATE_DIR);
+$templates = new League\Plates\Engine(TEMPLATE_DIR);
 
-
-// Selvitetään mitä sivua on kutsuttu ja suoritetaan sivua vastaava käsittelijä.
 if ($request === '/' || $request === '/tapahtumat') {
-  echo $templates->render('tapahtumat');
+    require_once MODEL_DIR . 'tapahtuma.php';
+    $tapahtumat = haeTapahtumat();
+    echo $templates->render('tapahtumat', ['tapahtumat' => $tapahtumat]);
 } else if ($request === '/tapahtuma') {
-  echo $templates->render('tapahtuma');
+    echo $templates->render('tapahtuma');
 } else {
-  echo $templates->render('notfound');
+    echo $templates->render('notfound');
 }
+
 ?>

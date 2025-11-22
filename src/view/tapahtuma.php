@@ -1,3 +1,9 @@
-<?php $this->layout('template', ['title' => 'Tapahtuma']) ?>
+<?php
 
-<h1>Tapahtuma</h1>
+  require_once HELPERS_DIR . 'DB.php';
+
+  function haeTapahtumat() {
+    return DB::run('SELECT * FROM tapahtuma ORDER BY tap_alkaa;')->fetchAll();
+  }
+
+?>
