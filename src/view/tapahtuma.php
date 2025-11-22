@@ -1,9 +1,11 @@
+<?php $this->layout('template', ['title' => $tapahtuma['nimi']]) ?>
+
 <?php
-
-  require_once HELPERS_DIR . 'DB.php';
-
-  function haeTapahtumat() {
-    return DB::run('SELECT * FROM tapahtuma ORDER BY tap_alkaa;')->fetchAll();
-  }
-
+  $start = new DateTime($tapahtuma['tap_alkaa']);
+  $end = new DateTime($tapahtuma['tap_loppuu']);
 ?>
+
+<h1><?=$tapahtuma['nimi']?></h1>
+<div><?=$tapahtuma['kuvaus']?></div>
+<div>Alkaa: <?=$start->format('j.n.Y G:i')?></div>
+<div>Loppuu: <?=$end->format('j.n.Y G:i')?></div>
