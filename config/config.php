@@ -1,6 +1,6 @@
 <?php
 
-  $config = array(
+    $config = array(
     "db" => array(
        "dbname" => $_SERVER["DB_DATABASE"],
        "username" => $_SERVER["DB_USERNAME"],
@@ -8,9 +8,10 @@
        "host" => "localhost"
     ),
     "urls" => array(
-        "baseUrl" => "/~p38762/lanify"
+        "baseUrl" => "/~koodaaja/lanify"
     )
   );
+
 
 
   define("PROJECT_ROOT", dirname(__DIR__) . "/");
