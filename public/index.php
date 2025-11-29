@@ -116,6 +116,21 @@ ini_set('display_errors', 1);
       }
       break;
 
+    case "/vahvista":
+      if (isset($_GET['key'])) {
+        $key = $_GET['key'];
+        require_once MODEL_DIR . 'henkilo.php';
+        if (vahvistaTili($key)) {
+          echo $templates->render('tili_aktivoitu');
+        } else {
+          echo $templates->render('tili_aktivointi_virhe');
+        }
+      } else {
+        header("Location: " . $config['urls']['baseUrl']);
+      }
+      break;
+
+
 
 
     default:
