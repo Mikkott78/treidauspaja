@@ -26,23 +26,27 @@ switch ($request) {
     break;
 
   case '/lisaa_tili':
-      if (isset($_POST['laheta'])) {
-        $formdata = cleanArrayData($_POST);
-        require_once CONTROLLER_DIR . 'tili.php';
-        $tulos = lisaaTili($formdata);
-        if ($tulos['status'] == "200") {
-          echo $templates->render('tili_luotu', ['formdata' => $formdata]);
-          break;
-        }
-        echo $templates->render('lisaa_tili', ['formdata' => $formdata, 'error' => $tulos['error']]);
-        break;
+    if (isset($_POST['laheta'])) {
+      $formdata = cleanArrayData($_POST);
+      require_once CONTROLLER_DIR . 'tili.php';
+      $tulos = lisaaTili($formdata);
+      if ($tulos['status'] == "200") {
+        echo $templates->render('tili_luotu', ['formdata' => $formdata]);
       } else {
-        echo $templates->render('lisaa_tili', ['formdata' => [], 'error' => []]);
-        break;
+        echo $templates->render('lisaa_tili', ['formdata' => $formdata, 'error' => $tulos['error']]);
       }
+    } else {
+      echo $templates->render('lisaa_tili', ['formdata' => [], 'error' => []]);
+    }
+    break;
+
+  case '/kirjaudu':
+    echo $templates->render('kirjaudu', ['error' => []]);
+    break;
 
   default:
     echo $templates->render('notfound');
+    break;
 }
 
 ?>
