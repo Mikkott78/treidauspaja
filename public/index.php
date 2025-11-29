@@ -223,7 +223,14 @@ ini_set('display_errors', 1);
       }
 
       break;
-
+      
+    case (bool)preg_match('/\/admin.*/', $request):
+      if ($loggeduser["admin"]) {
+        echo "ylläpitosivut";
+      } else {
+        echo $templates->render('admin_ei_oikeuksia');
+      }
+      break;
 
 
     default:
