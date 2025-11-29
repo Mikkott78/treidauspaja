@@ -1,17 +1,17 @@
-<?php $this->layout('template', ['title' => $tapahtuma['nimi']]) ?>
+<?php $this->layout('template', ['title' => $tapahtuma['nimi']]); ?>
 
 <?php
   $start = new DateTime($tapahtuma['tap_alkaa']);
-  $end = new DateTime($tapahtuma['tap_loppuu']);
+  $end   = new DateTime($tapahtuma['tap_loppuu']);
 ?>
 
-<h1><?=$tapahtuma['nimi']?></h1>
-<div><?=$tapahtuma['kuvaus']?></div>
-<div>Alkaa: <?=$start->format('j.n.Y G:i')?></div>
-<div>Loppuu: <?=$end->format('j.n.Y G:i')?></div>
+<h1><?= $tapahtuma['nimi'] ?></h1>
+<div><?= $tapahtuma['kuvaus'] ?></div>
+<div>Alkaa: <?= $start->format('j.n.Y G:i') ?></div>
+<div>Loppuu: <?= $end->format('j.n.Y G:i') ?></div>
 
 <?php
-   if ($loggeduser) {
+  if ($loggeduser) {
     if (!$ilmoittautuminen) {
       echo "<div class='flexarea'><a href='ilmoittaudu?id=$tapahtuma[idtapahtuma]' class='button'>ILMOITTAUDU</a></div>";    
     } else {
@@ -21,5 +21,16 @@
       echo "</div>";
     }
   }
-
 ?>
+
+<?php if (!empty($ilmoittautuneet)): ?>
+  <h2>Ilmoittautuneet</h2>
+  <ul>
+    <?php foreach ($ilmoittautuneet as $ilm): ?>
+      <li>
+        <?= $this->e($ilm['nimi']) ?>
+        (<?= $this->e($ilm['discord']) ?>)
+      </li>
+    <?php endforeach; ?>
+  </ul>
+<?php endif; ?>

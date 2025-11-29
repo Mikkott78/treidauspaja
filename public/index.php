@@ -45,10 +45,13 @@ ini_set('display_errors', 1);
         if ($loggeduser) {
           $ilmoittautuminen = haeIlmoittautuminen($loggeduser['idhenkilo'],$tapahtuma['idtapahtuma']);
         } else {
-          $ilmoittautuminen = NULL;
+        $ilmoittautuminen = NULL;
         }
+        $ilmoittautuneet = haeIlmoittautuneet($tapahtuma['idtapahtuma']);
+
         echo $templates->render('tapahtuma',['tapahtuma' => $tapahtuma,
                                              'ilmoittautuminen' => $ilmoittautuminen,
+                                             'ilmoittautuneet'  => $ilmoittautuneet,
                                              'loggeduser' => $loggeduser]);
       } else {
         echo $templates->render('tapahtumanotfound');

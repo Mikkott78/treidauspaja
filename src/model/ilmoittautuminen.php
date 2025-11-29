@@ -1,21 +1,33 @@
 <?php
 
-  require_once HELPERS_DIR . 'DB.php';
+require_once HELPERS_DIR . 'DB.php';
 
-  function haeIlmoittautuminen($idhenkilo,$idtapahtuma) {
+function haeIlmoittautuminen($idhenkilo,$idtapahtuma) {
     return DB::run('SELECT * FROM ilmoittautuminen WHERE idhenkilo = ? AND idtapahtuma = ?',
                    [$idhenkilo, $idtapahtuma])->fetchAll();
   }
 
-  function lisaaIlmoittautuminen($idhenkilo,$idtapahtuma) {
+function lisaaIlmoittautuminen($idhenkilo,$idtapahtuma) {
     DB::run('INSERT INTO ilmoittautuminen (idhenkilo, idtapahtuma) VALUE (?,?)',
             [$idhenkilo, $idtapahtuma]);
     return DB::lastInsertId();
   }
 
-  function poistaIlmoittautuminen($idhenkilo, $idtapahtuma) {
+function poistaIlmoittautuminen($idhenkilo, $idtapahtuma) {
     return DB::run('DELETE FROM ilmoittautuminen  WHERE idhenkilo = ? AND idtapahtuma = ?',
                    [$idhenkilo, $idtapahtuma])->rowCount();
   }
+
+function haeIlmoittautuneet($idtapahtuma) {
+  return DB::run(
+    'SELECT h.nimi, h.discord, h.email, i.aika
+     FROM ilmoittautuminen i
+     JOIN henkilo h ON i.idhenkilo = h.idhenkilo
+     WHERE i.idtapahtuma = ?
+     ORDER BY i.aika ASC;',
+    [$idtapahtuma]
+  )->fetchAll();
+}
+
 
 ?>
