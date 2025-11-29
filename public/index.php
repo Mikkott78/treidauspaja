@@ -1,5 +1,8 @@
 <?php
 
+// Aloitetaan istunnot.
+session_start();
+
 require_once '../src/init.php';
 
 $request = str_replace($config['urls']['baseUrl'], '', $_SERVER['REQUEST_URI']);
@@ -40,18 +43,27 @@ switch ($request) {
     }
     break;
 
-  case "/kirjaudu":
-      if (isset($_POST['laheta'])) {
-        require_once CONTROLLER_DIR . 'kirjaudu.php';
-        if (tarkistaKirjautuminen($_POST['email'],$_POST['salasana'])) {
-          echo "Kirjautuminen ok!";
-        } else {
-          echo $templates->render('kirjaudu', [ 'error' => ['virhe' => 'Väärä käyttäjätunnus tai salasana!']]);
-        }
-      } else {
-        echo $templates->render('kirjaudu', [ 'error' => []]);
-      }
-      break;
+  case '/kirjaudu':
+  if (isset($_POST['laheta'])) {
+    require_once CONTROLLER_DIR . 'kirjaudu.php';
+
+    if (tarkistaKirjautuminen($_POST['email'], $_POST['salasana'])) {
+
+      $_SESSION['user'] = $_POST['email'];
+      header("Location: " . $config['urls']['baseUrl']);
+      exit;
+
+    } else {
+      echo $templates->render('kirjaudu', [
+        'error' => ['virhe' => 'Väärä käyttäjätunnus tai salasana!']
+      ]);
+    }
+
+  } else {
+    echo $templates->render('kirjaudu', [ 'error' => [] ]);
+  }
+  break;
+
 
   default:
     echo $templates->render('notfound');
