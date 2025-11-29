@@ -1,10 +1,13 @@
 <?php
 
-  function tarkistaKirjautuminen($email="", $salasana="") {
+    function tarkistaKirjautuminen($email="", $salasana="") {
 
-    // Haetaan käyttäjän tiedot sen sähköpostiosoitteella. 
+    // Haetaan käyttäjän tiedot sen sähköpostiosoitteella.
     require_once(MODEL_DIR . 'henkilo.php');
-    $tiedot = haeHenkiloSahkopostilla($email);
+    $tiedot = haeHenkilo($email);
+
+    ... funktion loppu on samanlainen
+
     $tiedot = array_shift($tiedot);
 
     // Tarkistetaan ensin löytyikö käyttäjä. Jos löytyi, niin
