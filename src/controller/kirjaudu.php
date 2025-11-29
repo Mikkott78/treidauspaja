@@ -1,40 +1,32 @@
 <?php
 
-    function tarkistaKirjautuminen($email="", $salasana="") {
+function tarkistaKirjautuminen($email="", $salasana="") {
 
-    // Haetaan käyttäjän tiedot sen sähköpostiosoitteella.
-    require_once(MODEL_DIR . 'henkilo.php');
-    $tiedot = haeHenkilo($email);
-    $tiedot = array_shift($tiedot);
+  // Haetaan käyttäjän tiedot sen sähköpostiosoitteella.
+  require_once(MODEL_DIR . 'henkilo.php');
+  $tiedot = haeHenkilo($email);   // palauttaa jo yhden rivin (fetch)
 
-    // Tarkistetaan ensin löytyikö käyttäjä. Jos löytyi, niin
-    // tarkistetaan täsmäävätkö salasanat.
-    if ($tiedot && password_verify($salasana, $tiedot['salasana'])) {
-      return true;
-    }
-
-    // Käyttäjää ei löytynyt tai salasana oli väärin. 
-    return false;
+  // Tarkistetaan löytyikö käyttäjä ja täsmääkö salasana.
+  if ($tiedot && password_verify($salasana, $tiedot['salasana'])) {
+    return true;
   }
 
-  function logout() {
+  // Käyttäjää ei löytynyt tai salasana oli väärin. 
+  return false;
+}
 
-    // Tyhjennetään istuntomuuttujat.
-    $_SESSION = array();
+function logout() {
 
-    // Poistetaan istunnon eväste.
-    if (ini_get("session.use_cookies")) {
-      $params = session_get_cookie_params();
-      setcookie(session_name(), '', time() - 42000,
-        $params["path"], $params["domain"],
-        $params["secure"], $params["httponly"]
-      );
-    }
+  $_SESSION = array();
 
-    // Tuhotaan vielä lopuksi istunto.
-    session_destroy();
-
+  if (ini_get("session.use_cookies")) {
+    $params = session_get_cookie_params();
+    setcookie(session_name(), '', time() - 42000,
+      $params["path"], $params["domain"],
+      $params["secure"], $params["httponly"]
+    );
   }
 
-
+  session_destroy();
+}
 ?>

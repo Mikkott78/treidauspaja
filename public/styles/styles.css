@@ -78,7 +78,8 @@ input {
   font-size: 1rem;
 }
 
-input[type=submit] {
+/* nappi + linkkinappi */
+input[type=submit], .button {
   padding: 0.5rem 3rem;
   border-radius: 0.3rem;
   background-color: #975579;
@@ -86,6 +87,18 @@ input[type=submit] {
   font-weight: bold;
   min-width: 12rem;
   margin: 1rem auto;
+}
+
+/* flexarea kontti napille yms */
+.flexarea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.button {
+  text-decoration: none;
 }
 
 .error {
