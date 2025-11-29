@@ -8,7 +8,7 @@
        "host" => "localhost"
     ),
     "urls" => array(
-        "baseUrl" => "/~p38762/lanify"
+        "baseUrl" => "/~p38762/treidauspaja"
     )
   );
 

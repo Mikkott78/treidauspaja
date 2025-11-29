@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="fi">
   <head>
-    <title>lanify - <?=$this->e($title)?></title>
+    <title>treidauspaja - <?=$this->e($title)?></title>
     <link href="styles/styles.css" rel="stylesheet">
     <meta charset="UTF-8">    
   </head>
   <body>
         <header>
-      <h1><a href="<?=BASEURL?>">lanify</a></h1>
+      <h1><a href="<?=BASEURL?>">TreidausPaja</a></h1>
       <div class="profile">
         <?php
           if (isset($_SESSION['user'])) {
@@ -30,7 +30,7 @@
     </section>
     <footer>
       <hr>
-      <div>lanify by Kurpitsa</div>
+      <div>Treidauspaja by Mikko Niemi</div>
     </footer>
   </body>
 </html>

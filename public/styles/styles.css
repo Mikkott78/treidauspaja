@@ -8,57 +8,72 @@
 
 html {
   font-family: 'Rubik', sans-serif;
-  background: rgb(0,34,0);
-  background: linear-gradient(120deg, rgba(0,34,0,1) 0%, rgba(9,136,144,1) 36%, rgba(151,85,121,1) 100%);
+  background: radial-gradient(circle at top, #121826 0%, #050609 55%, #020204 100%);
 }
 
 body {
-  background-color: #fff;
+  background-color: #080c12;
   min-height: 100vh;
   max-width: 40rem;
   margin: 0 auto;
-  box-shadow: 0px 0px 25px rgba(0,0,0,0.5);
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.8);
+  color: #f3f4f6;
 }
 
 header {
-  background-color: #B8BAC8;
-  padding: 1rem 1.5rem;
+  background: linear-gradient(90deg, #f7cf6b 0%, #f1c45b 50%, #e8b648 100%);
+  padding: 1.1rem 1.8rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #111827;
+  border-bottom-left-radius: 1.3rem;
+  border-bottom-right-radius: 1.3rem;
 }
 
 header h1 {
-  font-size: 3rem;
-  font-weight: normal;
+  font-size: 2.4rem;
+  font-weight: 700;
   margin-left: 0.5rem;
 }
 
 header a {
-  color: #000;
+  color: #111827;
   text-decoration: none;
+  font-weight: 600;
+}
+header a:hover {
+  text-decoration: underline;
 }
 
 section {
-  padding: 1.5rem 1rem 1rem 1rem;
+  padding: 1.8rem 1.3rem 1.3rem 1.3rem;
 }
 
 section h1 {
   margin-bottom: 1rem;
+  color: #f9fafb;
 }
 
 hr {
   border: none;
-  border-top: solid #1B1B3A 2px;
-  margin: 1rem;
+  border-top: 1px solid #262a36;
+  margin: 1.2rem;
 }
 
 footer {
   font-size: 0.8rem;
   text-align: center;
-  color: #1B1B3A;
+  color: #9ca3af;
+  margin-bottom: 1rem;
 }
 
 .tapahtumat > div {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
+  color: #e5e7eb;
 }
 
 .tapahtumat > div > div:nth-child(3) {
@@ -72,21 +87,34 @@ form > div {
 }
 
 input {
-  border: 1px solid #999;
-  border-radius: 0.3rem;
-  padding: 0.45rem;
+  border: 1px solid #313543;
+  background-color: #050812;
+  color: #e5e7eb;
+  border-radius: 0.4rem;
+  padding: 0.5rem;
   font-size: 1rem;
 }
 
 /* nappi + linkkinappi */
 input[type=submit], .button {
-  padding: 0.5rem 3rem;
-  border-radius: 0.3rem;
-  background-color: #975579;
-  color: #fff;
-  font-weight: bold;
+  padding: 0.6rem 3.2rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f6cf68 0%, #f0bf4f 50%, #e7b340 100%);
+  color: #111827;
+  font-weight: 700;
   min-width: 12rem;
-  margin: 1rem auto;
+  margin: 1.3rem auto;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.55);
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, filter 0.12s ease-out;
+}
+
+input[type=submit]:hover, .button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.7);
+  filter: brightness(1.05);
 }
 
 /* flexarea kontti napille yms */
@@ -101,30 +129,27 @@ input[type=submit], .button {
   text-decoration: none;
 }
 
+/* virheet ja info-boksit */
 .error {
-  color: red;
+  color: #f97373;
   font-size: 0.8rem;
 }
 
 .info {
-  background-color: #e5e5e5;
-  border: 1px solid #999;
-  border-radius: 0.5rem;
-  padding: 1rem;
-  margin: 1rem;
+  background: radial-gradient(circle at top, #111827 0%, #05070d 100%);
+  border: 1px solid rgba(247, 207, 107, 0.25);
+  border-radius: 1rem;
+  padding: 1.1rem;
+  margin: 1.2rem 0.8rem;
   text-align: center;
+  color: #f3f4f6;
 }
 
 .info a {
-  color: #975579;
+  color: #7de6a2;
+  font-weight: 600;
+  text-decoration: none;
 }
-
-header {
-  background-color: #B8BAC8;
-  padding: 1rem 1.5rem;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.8rem;
+.info a:hover {
+  text-decoration: underline;
 }
