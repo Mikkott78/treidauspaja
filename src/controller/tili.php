@@ -45,16 +45,20 @@ function lisaaTili($formdata) {
     }
   }
 
-  // Tarkistetaan, että kummatkin salasanat on annettu ja että
-  // ne ovat keskenään samat.
-  if (isset($formdata['salasana1']) && $formdata['salasana1'] &&
-      isset($formdata['salasana2']) && $formdata['salasana2']) {
-    if ($formdata['salasana1'] != $formdata['salasana2']) {
-      $error['salasana'] = "Salasanasi eivät olleet samat!";
-    }
+    // Tarkistetaan, että sähköpostiosoite on määritelty ja se on
+  // oikeassa muodossa.
+  if (!isset($formdata['email']) || !$formdata['email']) {
+    $error['email'] = "Anna sähköpostiosoitteesi.";
   } else {
-    $error['salasana'] = "Syötä salasanasi kahteen kertaan.";
+    if (!filter_var($formdata['email'], FILTER_VALIDATE_EMAIL)) {
+      $error['email'] = "Sähköpostiosoite on virheellisessä muodossa.";
+    } else {
+      if (haeHenkiloSahkopostilla($formdata['email'])) {
+        $error['email'] = "Sähköpostiosoite on jo käytössä.";
+      }
+    }
   }
+
 
   // Lisätään tiedot tietokantaan, jos edellä syötettyissä
   // tiedoissa ei ollut virheitä eli error-taulukosta ei
