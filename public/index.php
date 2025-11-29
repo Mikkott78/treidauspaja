@@ -7,30 +7,28 @@ $request = strtok($request, '?');
 
 $templates = new League\Plates\Engine(TEMPLATE_DIR);
 
-if ($request === '/' || $request === '/tapahtumat') {
-
-    $tapahtumat = haeTapahtumat();
-    echo $templates->render('tapahtumat', ['tapahtumat' => $tapahtumat]);
-
-} else if ($request === '/tapahtuma') {
-
-    $id = $_GET['id'] ?? null;
-    $tapahtuma = $id !== null ? haeTapahtuma($id) : null;
-
-    if ($tapahtuma) {
-        echo $templates->render('tapahtuma', ['tapahtuma' => $tapahtuma]);
-    } else {
+  switch ($request) {
+    case '/':
+    case '/tapahtumat':
+      require_once MODEL_DIR . 'tapahtuma.php';
+      $tapahtumat = haeTapahtumat();
+      echo $templates->render('tapahtumat',['tapahtumat' => $tapahtumat]);
+      break;
+    case '/tapahtuma':
+      require_once MODEL_DIR . 'tapahtuma.php';
+      $tapahtuma = haeTapahtuma($_GET['id']);
+      if ($tapahtuma) {
+        echo $templates->render('tapahtuma',['tapahtuma' => $tapahtuma]);
+      } else {
         echo $templates->render('tapahtumanotfound');
-    }
+      }
+      break;
+    case '/lisaa_tili':
+      echo $templates->render('lisaa_tili');
+      break;
+    default:
+      echo $templates->render('notfound');
+  }    
 
-} else if ($request === '/lisaa_tili') {
-
-    echo $templates->render('lisaa_tili');
-
-} else {
-
-    echo $templates->render('notfound');
-
-}
 
 ?>
