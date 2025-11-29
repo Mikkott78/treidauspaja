@@ -139,6 +139,19 @@ ini_set('display_errors', 1);
       }
       break;
 
+    case "/tilaa_vaihtoavain":
+      $formdata = cleanArrayData($_POST);
+      // Tarkistetaan, onko lomakkeelta lähetetty tietoa.
+      if (isset($formdata['laheta'])) {    
+  
+        // TODO vaihtoavaimen tilauskäsittely
+  
+      } else {
+        // Lomakeelta ei ole lähetetty tietoa, tulostetaan lomake.
+        echo $templates->render('tilaa_vaihtoavain_lomake');
+      }
+      break;
+
 
 
 
