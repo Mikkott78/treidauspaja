@@ -1,17 +1,17 @@
 <?php $this->layout('template', ['title' => 'Etusivu']) ?>
 
-<h1>Tervetuloa Oppimaan ja tutustumaan</h1>
+<h1>Tervetuloa Tutustumaan ja Oppimaan</h1>
 
-<p>
+<p class="etusivu-teksti">
   TreidausPaja on teknisen analyysin treidausverstas, jossa harjoitellaan teknistä
-  analyysiä ja kurinalaista päätöksentekoa. Kursseilla käydään läpi trendausta,
+  analyysiä ja kurinalaista päätöksentekoa. Kursseilla käydään läpi trendejä,
   breakouteja, tuki- ja vastustasoja sekä volyymin ja orderflow’n hyödyntämistä.
-
-
+  <br><br>
   Alla oleva reaaliaikainen graafi antaa esimerkin siitä, miten markkinaa
-  voidaan seurata ennen kuin asetelma täyttyy. Kurssilla pureudutaan tarkemmin
-  ajankohdan valintaan, riskinhallintaan ja setupin dokumentointiin.
+  voidaan seurata ennen kuin oikea setup löytyy. Kurssilla pureudutaan tarkemmin
+  ajankohdan valintaan, riskinhallintaan ja treidin dokumentointiin.
 </p>
+
 
 <div class="chart-wrapper">
   <div class="tradingview-widget-container">

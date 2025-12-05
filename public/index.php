@@ -51,10 +51,10 @@ switch ($request) {
       $ilmoittautuneet = haeKurssiIlmoittautuneet($kurssi['idkurssi']);
 
       echo $templates->render('kurssi', [
-        'kurssi'             => $kurssi,
-        'ilmoittautuminen'   => $ilmoittautuminen,
-        'ilmoittautuneet'    => $ilmoittautuneet,
-        'loggeduser'         => $loggeduser
+        'kurssi'           => $kurssi,
+        'ilmoittautuminen' => $ilmoittautuminen,
+        'ilmoittautuneet'  => $ilmoittautuneet,
+        'loggeduser'       => $loggeduser
       ]);
     } else {
       echo $templates->render('tapahtumanotfound');
@@ -256,9 +256,27 @@ switch ($request) {
 
     break;
 
-  case (bool)preg_match('/\/admin.*/', $request):
-    if ($loggeduser["admin"]) {
-      echo "ylläpitosivut";
+  case '/lisaa_kurssi':
+    if (empty($loggeduser) || empty($loggeduser['admin'])) {
+      echo $templates->render('admin_ei_oikeuksia');
+      break;
+    }
+
+    require_once MODEL_DIR . 'kurssi.php';
+
+    if (isset($_POST['laheta'])) {
+      $formdata = cleanArrayData($_POST);
+      lisaaKurssi($formdata);
+      header("Location: kurssit");
+      exit;
+    }
+
+    echo $templates->render('lisaa_kurssi');
+    break;
+
+  case '/admin':
+    if (!empty($loggeduser['admin'])) {
+      echo $templates->render('admin', ['loggeduser' => $loggeduser]);
     } else {
       echo $templates->render('admin_ei_oikeuksia');
     }

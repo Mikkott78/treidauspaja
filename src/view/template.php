@@ -30,7 +30,7 @@
     </section>
     <footer>
       <hr>
-      <div>Treidauspaja by Mikko Niemi</div>
+      <div>Treidauspaja by Mikko "MautonMansikka" Niemi</div>
     </footer>
   </body>
 </html>

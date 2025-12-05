@@ -10,4 +10,9 @@ function haeKurssi($id) {
   return DB::run('SELECT * FROM kurssi WHERE idkurssi = ?;', [$id])->fetch();
 }
 
-?>
+function lisaaKurssi($data) {
+  DB::run(
+    'INSERT INTO kurssi (nimi, kuvaus, alkaa, loppuu) VALUES (?, ?, ?, ?)',
+    [$data['nimi'], $data['kuvaus'], $data['alkaa'], $data['loppuu']]
+  );
+}
