@@ -1,23 +1,20 @@
-<?php $this->layout('template', ['title' => 'Tulevat tapahtumat']) ?>
+<?php $this->layout('template', ['title' => 'Kurssit']) ?>
 
-<h1>Tulevat tapahtumat</h1>
+<h1>Kurssit</h1>
 
-<div class='tapahtumat'>
-<?php
+<div class="tapahtumat">
+<?php foreach ($kurssit as $k): ?>
 
-foreach ($tapahtumat as $tapahtuma) {
+  <?php
+    $start = new DateTime($k['alkaa']);
+    $end   = new DateTime($k['loppuu']);
+  ?>
 
-  $start = new DateTime($tapahtuma['tap_alkaa']);
-  $end = new DateTime($tapahtuma['tap_loppuu']);
+  <div>
+    <div><?= $this->e($k['nimi']) ?></div>
+    <div><?= $start->format('j.n.Y') ?> - <?= $end->format('j.n.Y') ?></div>
+    <div><a href="kurssi?id=<?= $k['idkurssi'] ?>" class="button">Tiedot</a></div>
+  </div>
 
-  echo "<div>";
-    echo "<div>$tapahtuma[nimi]</div>";
-    echo "<div>" . $start->format('j.n.Y') . "-" . $end->format('j.n.Y') . "</div>";
-    echo "<div><a href='tapahtuma?id=" . $tapahtuma['idtapahtuma'] . "'>TIEDOT</a></div>";
-  echo "</div>";
-
-
-}
-
-?>
+<?php endforeach; ?>
 </div>

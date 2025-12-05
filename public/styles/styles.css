@@ -72,12 +72,20 @@ footer {
 
 .tapahtumat > div {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1.6fr 1.2fr 0.9fr;
+  align-items: center;
   color: #e5e7eb;
+  padding: 1.2rem 0;
+  border-bottom: 0.5px solid #1c1f27;
 }
 
-.tapahtumat > div > div:nth-child(3) {
-  text-align: right;
+.tapahtumat > div:first-child {
+  margin-top: 0.4rem;
+}
+
+.tapahtumat > div:last-child {
+  border-bottom: none;
+  margin-bottom: 0.4rem;
 }
 
 form > div {
@@ -152,4 +160,11 @@ input[type=submit]:hover, .button:hover {
 }
 .info a:hover {
   text-decoration: underline;
+}
+
+.chart-wrapper {
+  margin-top: 1.2rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 0 28px rgba(0, 0, 0, 0.65);
 }
